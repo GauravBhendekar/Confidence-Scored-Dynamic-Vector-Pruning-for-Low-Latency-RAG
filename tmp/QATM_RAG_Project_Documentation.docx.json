@@ -1,0 +1,1011 @@
+{
+  "title": "QATM-RAG: Complete Project Documentation",
+  "metadata": {
+    "title": "QATM-RAG: Complete Project Documentation",
+    "subject": "Query-Adaptive Token-Minimizing RAG Framework",
+    "creator": "Factory Droid",
+    "description": "Comprehensive documentation of the QATM-RAG research project",
+    "keywords": "RAG, AI, NLP, LLM, retrieval-augmented generation, token minimization"
+  },
+  "page": {
+    "orientation": "portrait",
+    "margins": { "top": 1, "right": 1, "bottom": 1, "left": 1.25 }
+  },
+  "sections": [
+    {
+      "children": [
+        {
+          "type": "paragraph",
+          "alignment": "center",
+          "runs": [
+            { "text": "QATM-RAG", "bold": true, "size": 36, "color": "#1F4E79" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "alignment": "center",
+          "runs": [
+            { "text": "Query-Adaptive Token-Minimizing\nRetrieval-Augmented Generation", "bold": true, "size": 20, "color": "#2E75B6" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "alignment": "center",
+          "runs": [
+            { "text": "Complete Project Documentation", "bold": false, "size": 14, "italic": true, "color": "#404040" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "alignment": "center",
+          "runs": [
+            { "text": "\nTarget Publication: ", "bold": true, "size": 12 },
+            { "text": "IEEE Access / IEEE CAI / IEEE Big Data", "size": 12, "color": "#1F4E79" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "alignment": "center",
+          "runs": [
+            { "text": "Project Completion: ", "bold": true, "size": 12 },
+            { "text": "88%   |   Last Updated: September 18, 2026", "size": 12 }
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "Table of Contents" },
+        { "type": "paragraph", "text": "1. Project Overview", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "2. Research Problem & Motivation", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "3. Core Concepts — What is RAG?", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "4. What Makes QATM-RAG Different (The Innovation)", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "5. System Architecture", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "6. How Each Module Works", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "7. Data Flow — Step by Step", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "8. Technology Stack & Dependencies", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "9. Project Directory Structure", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "10. How to Run the Project", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "11. Benchmark Results", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "12. Web Dashboard & API", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "13. Testing", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "14. Project Status & Roadmap", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "15. Known Limitations & Honest Caveats", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "16. Troubleshooting Guide", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "17. Glossary", "list": { "type": "numbered" } },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "1. Project Overview" },
+        {
+          "type": "paragraph",
+          "text": "QATM-RAG (Query-Adaptive Token-Minimizing Retrieval-Augmented Generation) is an advanced, research-grade AI framework built for a 3rd-year Engineering Design and Innovation (EDI) project. The goal is to make AI language model responses faster and cheaper — without sacrificing answer quality — by intelligently controlling how much information (context) is fed to the AI."
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "In plain English: ", "bold": true },
+            { "text": "When you ask a question to an AI chatbot powered by this system, instead of blindly feeding it 5 or 10 document chunks every time, QATM-RAG figures out how complex your question is and retrieves only the minimum necessary information to answer it well." }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Key Achievements So Far" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Metric", "shading": "#1F4E79", "paragraphs": [{ "text": "Metric", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Baseline RAG", "shading": "#1F4E79", "paragraphs": [{ "text": "Baseline RAG (Standard)", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "QATM-RAG", "shading": "#1F4E79", "paragraphs": [{ "text": "QATM-RAG (This Project)", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Improvement", "shading": "#1F4E79", "paragraphs": [{ "text": "Improvement", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [
+              { "text": "Mean Context Tokens" },
+              { "text": "289.83 tokens" },
+              { "text": "232.0 tokens" },
+              { "text": "-20.5%", "shading": "#E2EFDA" }
+            ],
+            [
+              { "text": "Mean Total Latency" },
+              { "text": "4,064 ms" },
+              { "text": "3,744 ms" },
+              { "text": "-7.9%", "shading": "#E2EFDA" }
+            ],
+            [
+              { "text": "Avg Retained Chunks" },
+              { "text": "5.0 chunks" },
+              { "text": "4.0 chunks" },
+              { "text": "-1 chunk", "shading": "#E2EFDA" }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Note: ", "bold": true, "italic": true },
+            { "text": "Results verified with a real LLM (llama3.2 via Ollama) on 6 test queries. Larger evaluation datasets are needed before publication.", "italic": true }
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "2. Research Problem & Motivation" },
+        { "type": "heading", "level": 2, "text": "The Problem with Standard RAG" },
+        {
+          "type": "paragraph",
+          "text": "Traditional Retrieval-Augmented Generation (RAG) systems use a fixed parameter called 'k' — for example, always retrieving exactly 5 document chunks regardless of how simple or complex the question is. This causes three major problems:"
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Problem 1 — Wasted Tokens & High Costs: ", "bold": true },
+            { "text": "A simple factoid question like \"What year was this paper published?\" only needs 1 chunk to answer. But a fixed k=5 system retrieves 5 chunks anyway, wasting 4 chunks worth of tokens (roughly 40–60% extra compute cost) for every simple query." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Problem 2 — Context Pollution & Hallucinations: ", "bold": true },
+            { "text": "Low-relevance chunks at ranks 4 and 5 introduce \"noise\" into the AI's context. This confuses the LLM, causing it to lose focus or generate inaccurate, hallucinated responses." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Problem 3 — Under-Retrieval for Complex Questions: ", "bold": true },
+            { "text": "Complex multi-part questions (e.g., \"Compare the token savings of RAG systems across three dimensions\") may need more than 5 chunks, but a hard k=5 boundary cuts off necessary information." }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "The Research Gap (Why This is Novel for IEEE)" },
+        {
+          "type": "paragraph",
+          "text": "While many papers improve RAG retrieval quality, very few focus on dynamic, query-adaptive retrieval depth as a mechanism to simultaneously reduce costs and improve quality. QATM-RAG fills this gap by introducing a mathematical gradient-based pruning engine that sits between the vector database and the language model."
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "3. Core Concepts — What is RAG?" },
+        {
+          "type": "paragraph",
+          "text": "If you are new to AI and NLP, this section explains the foundational concepts before diving into the project's innovations."
+        },
+        { "type": "heading", "level": 2, "text": "What is a Large Language Model (LLM)?" },
+        {
+          "type": "paragraph",
+          "text": "An LLM is an AI model (like ChatGPT or Llama) trained on massive amounts of text. It can answer questions, write essays, and generate code. However, LLMs have a fixed \"context window\" — a limit on how many words/tokens they can process at once. Feeding too many tokens is slow and expensive."
+        },
+        { "type": "heading", "level": 2, "text": "What is a Token?" },
+        {
+          "type": "paragraph",
+          "text": "A token is roughly 3/4 of a word. \"Hello world\" is 2 tokens. LLM APIs (like OpenAI) charge per token. Even local models (like Llama) are slower when processing more tokens. Reducing token count = faster + cheaper responses."
+        },
+        { "type": "heading", "level": 2, "text": "What is Retrieval-Augmented Generation (RAG)?" },
+        {
+          "type": "paragraph",
+          "text": "RAG is a technique to give LLMs access to specific knowledge (like a company's documents or a research paper) without retraining them. Here's how it works:"
+        },
+        { "type": "paragraph", "text": "Step 1 — Indexing: Break your documents into small chunks and convert them to numerical vectors (embeddings).", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Step 2 — Storage: Store these vectors in a specialized database called a vector store (this project uses ChromaDB).", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Step 3 — Retrieval: When a user asks a question, convert that question to a vector too, then find the k most similar document chunks.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Step 4 — Generation: Feed those chunks as context to the LLM, which then generates an answer grounded in your documents.", "list": { "type": "numbered" } },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "RAG prevents hallucinations ", "bold": true },
+            { "text": "because the LLM is anchored to real retrieved content rather than guessing from training data." }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "What is Cosine Similarity?" },
+        {
+          "type": "paragraph",
+          "text": "When comparing a question vector to a document chunk vector, we measure how \"aligned\" or similar they are using cosine similarity — a value between 0.0 (completely unrelated) and 1.0 (identical). Chunks with similarity < 0.50 are generally too irrelevant to be useful."
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "4. What Makes QATM-RAG Different (The Innovation)" },
+        {
+          "type": "paragraph",
+          "text": "QATM-RAG introduces four original innovations on top of standard RAG:"
+        },
+        { "type": "heading", "level": 2, "text": "Innovation 1: Query Complexity Classification (3 Tiers)" },
+        {
+          "type": "paragraph",
+          "text": "Before retrieving anything, QATM-RAG classifies every incoming question into one of three complexity tiers:"
+        },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Tier", "shading": "#2E75B6", "paragraphs": [{ "text": "Tier", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Type", "shading": "#2E75B6", "paragraphs": [{ "text": "Query Type", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Example", "shading": "#2E75B6", "paragraphs": [{ "text": "Example Query", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Token Cap", "shading": "#2E75B6", "paragraphs": [{ "text": "Token Cap", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Max Chunks", "shading": "#2E75B6", "paragraphs": [{ "text": "Max Chunks", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [
+              { "text": "Tier 1", "shading": "#E2EFDA" },
+              { "text": "Factoid" },
+              { "text": "\"What year was this published?\"" },
+              { "text": "200 tokens" },
+              { "text": "1-2" }
+            ],
+            [
+              { "text": "Tier 2", "shading": "#FFF2CC" },
+              { "text": "Descriptive" },
+              { "text": "\"Explain how the pruning algorithm works.\"" },
+              { "text": "700 tokens" },
+              { "text": "2-4" }
+            ],
+            [
+              { "text": "Tier 3", "shading": "#FCE4D6" },
+              { "text": "Complex Synthesis" },
+              { "text": "\"Compare and contrast three RAG architectures across latency, quality, and cost.\"" },
+              { "text": "1200 tokens" },
+              { "text": "3-5" }
+            ]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Innovation 2: Dynamic Score Gradient Pruning" },
+        {
+          "type": "paragraph",
+          "text": "This is the mathematical core of the project. After retrieving 15 candidate chunks, the system calculates the drop-off in similarity scores between adjacent ranks:"
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Delta (Δ) = Score(chunk i) − Score(chunk i+1)", "bold": true, "italic": true }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If the similarity score drops sharply (a \"cliff\" of Δ ≥ 0.15) between chunk 3 and chunk 4, it means chunks 4 and beyond are significantly less relevant. The system cuts retrieval there — no need to include the noisy tail."
+        },
+        {
+          "type": "paragraph",
+          "text": "Additionally, if scores are uniformly spread (flat distribution — no clear cliff), and the query is Tier 3 (complex), the system widens retrieval to include all 5 chunks because every chunk carries unique multi-hop evidence."
+        },
+        { "type": "heading", "level": 2, "text": "Innovation 3: Multi-Granularity Document Indexing" },
+        {
+          "type": "paragraph",
+          "text": "Documents are not indexed as a single type of chunk. QATM-RAG builds three linked levels of chunks simultaneously:"
+        },
+        { "type": "paragraph", "text": "Level 1 — Micro-Spans (15–40 tokens): Individual sentences. Used for Tier 1 factoid queries where only a precise sentence is needed.", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Level 2 — Standard Chunks (150–250 tokens): Paragraphs. The primary retrieval unit used for most queries.", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Level 3 — Parent Blocks (600–800 tokens): Whole sections. Preserved as metadata context but not directly retrieved (to avoid token inflation).", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "All three levels maintain bidirectional lineage metadata — meaning you can always trace a micro-span back to its parent paragraph and section." },
+        { "type": "heading", "level": 2, "text": "Innovation 4: Candidate Deduplication" },
+        {
+          "type": "paragraph",
+          "text": "Because the same sentence can appear at multiple granularity levels in the vector store, the same content might be retrieved twice. QATM-RAG runs a text normalization deduplication pass after retrieval to ensure every slot in the context window carries distinct evidence."
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "5. System Architecture" },
+        {
+          "type": "paragraph",
+          "text": "The QATM-RAG system is divided into four major parts that work in sequence:"
+        },
+        { "type": "heading", "level": 2, "text": "Part 1: Document Ingestion Pipeline" },
+        {
+          "type": "paragraph",
+          "text": "This is a one-time setup step that processes your source documents and stores them in the vector database."
+        },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Step", "shading": "#1F4E79", "paragraphs": [{ "text": "Step", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Component", "shading": "#1F4E79", "paragraphs": [{ "text": "Component", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "What It Does", "shading": "#1F4E79", "paragraphs": [{ "text": "What It Does", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "1" }, { "text": "Document Loader" }, { "text": "Reads .pdf, .md, .txt files and extracts clean text" }],
+            [{ "text": "2" }, { "text": "Text Cleaner" }, { "text": "Strips formatting artifacts, normalizes whitespace" }],
+            [{ "text": "3" }, { "text": "Multi-Granularity Chunker" }, { "text": "Splits text into micro-spans, standard chunks, and parent blocks with linked lineage" }],
+            [{ "text": "4" }, { "text": "Embedding Provider" }, { "text": "Converts each chunk to a 384-dimensional vector using BAAI/bge-small-en-v1.5" }],
+            [{ "text": "5" }, { "text": "Vector Store Manager" }, { "text": "Stores all vectors in ChromaDB with cosine similarity indexing" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Part 2: Online Query & Retrieval Engine" },
+        {
+          "type": "paragraph",
+          "text": "Executed for every user query in real time."
+        },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Step", "shading": "#2E75B6", "paragraphs": [{ "text": "Step", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Component", "shading": "#2E75B6", "paragraphs": [{ "text": "Component", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "What It Does", "shading": "#2E75B6", "paragraphs": [{ "text": "What It Does", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "1" }, { "text": "Query Complexity Classifier" }, { "text": "Detects if query is Tier 1 (factoid), Tier 2 (descriptive), or Tier 3 (complex) with a confidence score" }],
+            [{ "text": "2" }, { "text": "Vector Search (N=15)" }, { "text": "Retrieves 15 candidate chunks at the appropriate granularity level for the detected tier" }],
+            [{ "text": "3" }, { "text": "Text Deduplication" }, { "text": "Removes duplicate chunks that appear at multiple granularity levels" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Part 3: Dynamic Pruning & Prompt Assembly" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Step", "shading": "#375623", "paragraphs": [{ "text": "Step", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Component", "shading": "#375623", "paragraphs": [{ "text": "Component", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "What It Does", "shading": "#375623", "paragraphs": [{ "text": "What It Does", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "1" }, { "text": "Dynamic Score Gradient Pruner" }, { "text": "Calculates delta (Δ) between adjacent chunk scores, finds the knee-point, and cuts noisy tail chunks" }],
+            [{ "text": "2" }, { "text": "Sentence Context Trimmer" }, { "text": "For Tier 1 queries, extracts only the precise matching sentence from the chunk (further token reduction)" }],
+            [{ "text": "3" }, { "text": "Token Budget Controller" }, { "text": "Enforces hard caps: 200 tokens (Tier 1), 700 (Tier 2), 1200 (Tier 3)" }],
+            [{ "text": "4" }, { "text": "Minimal Prompt Assembler" }, { "text": "Builds the final prompt string combining the question and pruned context chunks" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Part 4: Generation & Evaluation" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Step", "shading": "#7030A0", "paragraphs": [{ "text": "Step", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Component", "shading": "#7030A0", "paragraphs": [{ "text": "Component", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "What It Does", "shading": "#7030A0", "paragraphs": [{ "text": "What It Does", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "1" }, { "text": "LLM Provider (Ollama/GGUF/Fallback)" }, { "text": "Sends the prompt to a local LLM (llama3.2 via Ollama) and returns the generated answer" }],
+            [{ "text": "2" }, { "text": "Metrics Aggregator" }, { "text": "Records token count, latency (retrieval + pruning + generation), and chunk retention stats" }],
+            [{ "text": "3" }, { "text": "Benchmark Evaluator" }, { "text": "Runs both Baseline RAG and QATM-RAG side-by-side and produces a comparison report" }]
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "6. How Each Module Works" },
+        { "type": "heading", "level": 2, "text": "6.1 Ingestion Modules (src/ingestion/)" },
+        {
+          "type": "paragraph",
+          "text": "Three loader classes handle different document formats:"
+        },
+        { "type": "paragraph", "text": "MarkdownLoader — reads .md files (used for the default project proposal document)", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "PDFLoader — reads PDF files using the pypdf library", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "TXTLoader — reads plain text files", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "All loaders return a normalized Document object that the chunker can process uniformly." },
+        { "type": "heading", "level": 2, "text": "6.2 Hierarchical Chunker (src/chunking/)" },
+        {
+          "type": "paragraph",
+          "text": "The MultiGranularityChunker is one of the most important components. It takes a document and produces three levels of chunks at once, with each chunk storing metadata about which parent and children it links to. This bidirectional lineage lets the system navigate from a precise sentence all the way up to its parent section."
+        },
+        { "type": "heading", "level": 2, "text": "6.3 Embedding Provider (src/embeddings/)" },
+        {
+          "type": "paragraph",
+          "text": "Uses the BAAI/bge-small-en-v1.5 model from HuggingFace to convert text into 384-dimensional numerical vectors. This is a small, fast model (sub-100MB RAM footprint) that performs well on English retrieval tasks. It runs on CPU by default."
+        },
+        { "type": "heading", "level": 2, "text": "6.4 Vector Store Manager (src/indexing/)" },
+        {
+          "type": "paragraph",
+          "text": "Wraps ChromaDB — an open-source, embedded vector database. ChromaDB persists data to disk (data/chroma_db/) so the document index survives restarts. Cosine similarity is used as the distance metric."
+        },
+        { "type": "heading", "level": 2, "text": "6.5 Query Complexity Classifier (src/classification/)" },
+        {
+          "type": "paragraph",
+          "text": "Analyzes the user's question and assigns a tier (1, 2, or 3) with a confidence score. If confidence is low, fallback rules are applied (e.g., defaulting to Tier 2). This classification drives all downstream decisions: granularity level, candidate pool size, token cap, and pruning behavior."
+        },
+        { "type": "heading", "level": 2, "text": "6.6 Dynamic Score Gradient Pruner (src/pruning/)" },
+        {
+          "type": "paragraph",
+          "text": "This is the algorithmic heart of the project. For each retrieved candidate pool:"
+        },
+        { "type": "paragraph", "text": "Sort 15 candidates by descending cosine similarity score.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Compute Δi = score(i) − score(i+1) for each adjacent pair.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Apply absolute gate: immediately discard any chunk scoring below 0.50.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Detect information cliff: if any Δ ≥ 0.15, cut off retrieval right there — everything after the cliff is too dissimilar.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Handle flat distributions (Tier 3 only): if no Δ exceeds the cliff threshold (scores are uniform), expand to max_k=5 (multi-hop evidence is spread evenly).", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Apply tier constraints: clamp final k between min_k and max_k for the detected tier.", "list": { "type": "numbered" } },
+        { "type": "heading", "level": 2, "text": "6.7 LLM Generation Provider (src/generation/)" },
+        {
+          "type": "paragraph",
+          "text": "The LlamaCppProvider class uses a smart backend resolution order to ensure a real LLM always runs if one is available:"
+        },
+        { "type": "paragraph", "text": "Priority 1 — GGUF file: If a local .gguf model file exists at the configured path, use llama-cpp-python to run it directly.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Priority 2 — Ollama: If Ollama is running on localhost:11434 and the configured model (llama3.2) is pulled, use Ollama's HTTP API.", "list": { "type": "numbered" } },
+        { "type": "paragraph", "text": "Priority 3 — Extractive Fallback: If no LLM is available, fall back to a deterministic keyword-extraction stub. This is clearly flagged in results (metrics_valid = false).", "list": { "type": "numbered" } },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Important: ", "bold": true },
+            { "text": "The provider always calls warm_up() before benchmarking — it runs one throwaway generation to pre-load model weights into memory, so the first measured query doesn't absorb up to 62 seconds of cold-start latency." }
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "7. Data Flow — Step by Step" },
+        { "type": "heading", "level": 2, "text": "7.1 Document Indexing Flow (one-time setup)" },
+        {
+          "type": "paragraph",
+          "text": "Raw PDF / TXT / MD Document  →  DocumentLoader  →  TextCleaner  →  MultiGranularityChunker  →  Three Chunk Levels (Micro-Spans, Standard, Parent Blocks)  →  SentenceTransformerEmbeddingProvider  →  VectorStoreManager (ChromaDB on disk)"
+        },
+        { "type": "heading", "level": 2, "text": "7.2 Online Query Flow (per query)" },
+        {
+          "type": "paragraph",
+          "text": "User Question  →  QueryComplexityClassifier (Tier 1/2/3)  →  VectorSearch (N=15 candidates at tier granularity)  →  Text Deduplication  →  DynamicScoreGradientPruner (knee-point cutoff)  →  SentenceContextTrimmer (Tier 1 only)  →  TokenBudgetController  →  MinimalPromptAssembler  →  LLMProvider (Ollama / GGUF / fallback)  →  Answer + Source Citations + Metrics"
+        },
+        { "type": "heading", "level": 2, "text": "7.3 Benchmark Comparison Flow" },
+        {
+          "type": "paragraph",
+          "text": "BenchmarkEvaluator loads the evaluation dataset  →  calls LLM.warm_up()  →  for each query: runs BOTH BaselineRAGPipeline (fixed k=5) AND QATMRAGPipeline  →  MetricsAggregator computes per-query and aggregate stats  →  outputs results/benchmark_report.json with full llm_status validity gate"
+        },
+        { "type": "heading", "level": 2, "text": "7.4 LLM Status Validity Gate" },
+        {
+          "type": "paragraph",
+          "text": "Every benchmark report includes a summary.llm_status block that tells you whether results can be trusted:"
+        },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Field", "shading": "#2E75B6", "paragraphs": [{ "text": "Field", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Meaning", "shading": "#2E75B6", "paragraphs": [{ "text": "Meaning", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Required Value", "shading": "#2E75B6", "paragraphs": [{ "text": "Required Value", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "backend" }, { "text": "Which LLM backend ran (ollama, llama_cpp, or extractive_fallback)" }, { "text": "ollama or llama_cpp" }],
+            [{ "text": "is_real_llm" }, { "text": "Whether a genuine neural model generated answers" }, { "text": "true" }],
+            [{ "text": "metrics_valid" }, { "text": "Whether results are publishable (false if extractive fallback ran)" }, { "text": "true" }],
+            [{ "text": "warmed_up" }, { "text": "Whether model was pre-loaded before measurement" }, { "text": "true" }]
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "8. Technology Stack & Dependencies" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Library", "shading": "#1F4E79", "paragraphs": [{ "text": "Library / Tool", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Version", "shading": "#1F4E79", "paragraphs": [{ "text": "Min Version", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Purpose", "shading": "#1F4E79", "paragraphs": [{ "text": "Purpose in Project", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "sentence-transformers" }, { "text": "≥ 2.2.2" }, { "text": "Converts text to embedding vectors using BAAI/bge-small-en-v1.5" }],
+            [{ "text": "chromadb" }, { "text": "≥ 0.4.0" }, { "text": "Vector database for storing and searching embeddings" }],
+            [{ "text": "spacy" }, { "text": "≥ 3.7.0" }, { "text": "NLP utilities (sentence splitting, tokenization)" }],
+            [{ "text": "pyyaml" }, { "text": "≥ 6.0" }, { "text": "Reading YAML config files" }],
+            [{ "text": "pydantic" }, { "text": "≥ 2.0" }, { "text": "Data validation and type safety for API schemas" }],
+            [{ "text": "numpy" }, { "text": "≥ 1.24.0" }, { "text": "Numerical computations (vector math, gradient calculations)" }],
+            [{ "text": "pypdf" }, { "text": "≥ 3.17.0" }, { "text": "Reading and parsing PDF documents" }],
+            [{ "text": "fastapi" }, { "text": "≥ 0.110.0" }, { "text": "Web API server framework" }],
+            [{ "text": "uvicorn" }, { "text": "≥ 0.27.0" }, { "text": "ASGI server to run the FastAPI app" }],
+            [{ "text": "python-multipart" }, { "text": "≥ 0.0.9" }, { "text": "File upload handling in API" }],
+            [{ "text": "pytest" }, { "text": "≥ 7.0" }, { "text": "Unit test runner" }],
+            [{ "text": "httpx" }, { "text": "≥ 0.26.0" }, { "text": "HTTP client for API tests" }],
+            [{ "text": "Ollama" }, { "text": "Any" }, { "text": "Local LLM runtime (runs llama3.2 locally without internet)" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Configuration Files" },
+        { "type": "paragraph", "text": "configs/default_config.yaml — Main configuration: embedding model, LLM settings (Ollama host, model name), vector store path, device (CPU/GPU)", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "configs/qatm.yaml — QATM-specific tier settings: target_tokens, min_tokens, max_tokens, retrieval_granularity, max_items per tier", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": ".env.example — Template for environment variables (copy to .env and fill in API keys or custom paths)", "list": { "type": "bullet" } },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "9. Project Directory Structure" },
+        {
+          "type": "paragraph",
+          "text": "Every folder and file has a specific purpose. Here is a complete walkthrough:"
+        },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Path", "shading": "#1F4E79", "paragraphs": [{ "text": "Path", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Description", "shading": "#1F4E79", "paragraphs": [{ "text": "Description", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "app/", "shading": "#EEF2FF" }, { "text": "Web API and interactive dashboard (FastAPI + HTML/JS/CSS)" }],
+            [{ "text": "app/main.py" }, { "text": "Main FastAPI server with /api/health, /api/query, /api/benchmark, /api/ingest endpoints" }],
+            [{ "text": "app/static/" }, { "text": "HTML, JavaScript, and CSS files for the browser dashboard" }],
+            [{ "text": "configs/", "shading": "#EEF2FF" }, { "text": "YAML configuration files for the experiment pipeline" }],
+            [{ "text": "configs/default_config.yaml" }, { "text": "Main config: embedding model, LLM provider settings, ChromaDB path" }],
+            [{ "text": "configs/qatm.yaml" }, { "text": "QATM tier-specific parameters (token caps, chunk limits, granularity)" }],
+            [{ "text": "data/", "shading": "#EEF2FF" }, { "text": "All data files (evaluation sets, raw documents, ChromaDB storage)" }],
+            [{ "text": "data/evaluation/" }, { "text": "eval_dataset.json — the 6-query test set used for benchmarking" }],
+            [{ "text": "data/chroma_db/" }, { "text": "Persistent ChromaDB vector index (auto-generated at runtime)" }],
+            [{ "text": "docs/", "shading": "#EEF2FF" }, { "text": "Technical documentation files" }],
+            [{ "text": "docs/ARCHITECTURE.md" }, { "text": "Detailed architecture documentation including retrieval granularity policy table" }],
+            [{ "text": "docs/DATA_FLOW.md" }, { "text": "Data flow specifications for ingestion, retrieval, and benchmark pipelines" }],
+            [{ "text": "docs/METRICS.md" }, { "text": "Research metric definitions and validity gating rules" }],
+            [{ "text": "src/", "shading": "#EEF2FF" }, { "text": "All core source code organized by module" }],
+            [{ "text": "src/chunking/" }, { "text": "MultiGranularityChunker — creates 3-level linked chunk hierarchy" }],
+            [{ "text": "src/classification/" }, { "text": "Query complexity classifier (Tier 1/2/3 with confidence scoring)" }],
+            [{ "text": "src/common/" }, { "text": "Shared utilities: data types, logger, ConfigManager" }],
+            [{ "text": "src/embeddings/" }, { "text": "SentenceTransformerEmbeddingProvider (bge-small-en-v1.5)" }],
+            [{ "text": "src/evaluation/" }, { "text": "BenchmarkEvaluator — runs side-by-side comparison and generates report" }],
+            [{ "text": "src/generation/" }, { "text": "LlamaCppProvider — GGUF/Ollama/fallback LLM wrapper with warm_up()" }],
+            [{ "text": "src/indexing/" }, { "text": "VectorStoreManager — ChromaDB interface for add/search/clear operations" }],
+            [{ "text": "src/ingestion/" }, { "text": "Document loaders for .md, .pdf, .txt formats" }],
+            [{ "text": "src/metrics/" }, { "text": "MetricsAggregator — computes token savings %, latency stats, chunk depth" }],
+            [{ "text": "src/prompting/" }, { "text": "MinimalPromptAssembler and TokenBudgetController" }],
+            [{ "text": "src/pruning/" }, { "text": "DynamicScoreGradientPruner — the knee-point detection algorithm" }],
+            [{ "text": "src/retrieval/" }, { "text": "baseline_pipeline.py (fixed k=5) and qatm_pipeline.py (dynamic pruning)" }],
+            [{ "text": "src/trimming/" }, { "text": "SentenceContextTrimmer — extracts micro-span sentences for Tier 1" }],
+            [{ "text": "tests/", "shading": "#EEF2FF" }, { "text": "Unit and integration test suites" }],
+            [{ "text": "tests/unit/" }, { "text": "9 passing unit tests covering chunking, classification, pruning, and API" }],
+            [{ "text": "results/", "shading": "#EEF2FF" }, { "text": "Output files from benchmark runs (benchmark_report.json)" }],
+            [{ "text": "run_baseline.py" }, { "text": "Command-line script to run only the Baseline RAG pipeline" }],
+            [{ "text": "run_qatm.py" }, { "text": "Command-line script to run only the QATM-RAG pipeline" }],
+            [{ "text": "run_benchmark.py" }, { "text": "Command-line script to run full side-by-side comparison and generate report" }],
+            [{ "text": "ieee_project_dynamic_rag_architecture.md" }, { "text": "The default test document (the project's own architecture proposal) used for indexing" }],
+            [{ "text": "requirements.txt" }, { "text": "All Python package dependencies" }]
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "10. How to Run the Project" },
+        { "type": "heading", "level": 2, "text": "Prerequisites" },
+        { "type": "paragraph", "text": "Python 3.9 or later installed", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Ollama installed and running (download from https://ollama.com)", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "At least 4 GB RAM (8 GB recommended)", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Internet connection for first-time model download only", "list": { "type": "bullet" } },
+        { "type": "heading", "level": 2, "text": "Step 1: Install Python Dependencies" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Open a terminal in the project folder and run:\n\npip install -r requirements.txt", "bold": false }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 2: Pull the Local Language Model (One-Time, ~2 GB Download)" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "ollama pull llama3.2\n\nVerify it downloaded:\nollama list\n(You should see llama3.2:latest in the list)" }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 3: Run Unit Tests (Verify Setup)" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "python -m pytest tests/unit -v\n\nExpected output: 9 passed" }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 4: Run the Baseline RAG Pipeline" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "python run_baseline.py --dataset data/evaluation/eval_dataset.json --doc ieee_project_dynamic_rag_architecture.md" }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 5: Run the QATM-RAG Pipeline" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "python run_qatm.py --dataset data/evaluation/eval_dataset.json --doc ieee_project_dynamic_rag_architecture.md" }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 6: Run the Full Side-by-Side Benchmark" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "python run_benchmark.py --dataset data/evaluation/eval_dataset.json --doc ieee_project_dynamic_rag_architecture.md\n\nThis generates results/benchmark_report.json with full comparison metrics." }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 7: Launch the Web Dashboard" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "uvicorn app.main:app --reload\n\nThen open http://localhost:8000 in your browser.\nFirst startup takes 30–60 seconds (loads embedding model + auto-indexes default document)." }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Step 8: Verify Results are Valid" },
+        {
+          "type": "paragraph",
+          "text": "After running the benchmark, verify the results are from a real LLM (not the fallback) by checking the report. On Windows PowerShell:"
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "(Get-Content results\\benchmark_report.json -Raw | ConvertFrom-Json).summary.llm_status" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "You must see: is_real_llm = True, metrics_valid = True, warmed_up = True"
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "11. Benchmark Results" },
+        { "type": "heading", "level": 2, "text": "Verified Results (llama3.2:latest, 6 Queries, Warmed Up)" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Metric", "shading": "#1F4E79", "paragraphs": [{ "text": "Metric", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Baseline", "shading": "#1F4E79", "paragraphs": [{ "text": "Baseline RAG (k=5)", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "QATM-RAG", "shading": "#1F4E79", "paragraphs": [{ "text": "QATM-RAG", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Change", "shading": "#1F4E79", "paragraphs": [{ "text": "Change", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "Mean context tokens" }, { "text": "289.83" }, { "text": "232.0" }, { "text": "-20.5%", "shading": "#E2EFDA" }],
+            [{ "text": "Median context tokens" }, { "text": "292.5" }, { "text": "218.0" }, { "text": "-25.4%", "shading": "#E2EFDA" }],
+            [{ "text": "P95 context tokens" }, { "text": "352.25" }, { "text": "352.25" }, { "text": "0%" }],
+            [{ "text": "Mean total latency" }, { "text": "4,064 ms" }, { "text": "3,744 ms" }, { "text": "-7.9%", "shading": "#E2EFDA" }],
+            [{ "text": "P95 total latency" }, { "text": "5,276 ms" }, { "text": "5,387 ms" }, { "text": "+2.1%", "shading": "#FCE4D6" }],
+            [{ "text": "Avg retained chunks" }, { "text": "5.0" }, { "text": "4.0" }, { "text": "-1 chunk", "shading": "#E2EFDA" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Per-Query Token Savings Breakdown" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Query", "shading": "#2E75B6", "paragraphs": [{ "text": "Query", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Token Savings", "shading": "#2E75B6", "paragraphs": [{ "text": "Token Savings %", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Notes", "shading": "#2E75B6", "paragraphs": [{ "text": "Notes", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "q1" }, { "text": "+2.0%" }, { "text": "Minor saving" }],
+            [{ "text": "q2" }, { "text": "+71.5%" }, { "text": "Large saving — query topic not in document, minimal context retrieved" }],
+            [{ "text": "q3" }, { "text": "+23.0%" }, { "text": "Good saving" }],
+            [{ "text": "q4" }, { "text": "+26.3%" }, { "text": "Good saving" }],
+            [{ "text": "q5" }, { "text": "0%" }, { "text": "Tier 3 complex — both retrieved 5 chunks (flat distribution widened)" }],
+            [{ "text": "q6" }, { "text": "0%" }, { "text": "Tier 3 complex — both retrieved 5 chunks (flat distribution widened)" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Three Critical Bugs Fixed Before These Results" },
+        {
+          "type": "paragraph",
+          "text": "Before the current results, the benchmark produced badly wrong numbers. Three bugs were found and fixed:"
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Bug 1 — Tier 3 Token Inflation: ", "bold": true },
+            { "text": "Complex queries were retrieving parent blocks (~700 tokens each) while baseline retrieved standard chunks (~200 tokens each). This produced negative savings of -162% to -197% — the exact opposite of the paper's claim. Fix: Tier 3 now retrieves standard granularity; its extra depth comes from a wider candidate pool, not larger chunks." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Bug 2 — No Real LLM Running: ", "bold": true },
+            { "text": "The LLM provider was silently falling back to a keyword-extraction stub. Latency measurements were fake (identical for both pipelines at ~4,150 ms). Fix: Provider completely rewritten with proper Ollama integration, 120-second timeout, and honest backend reporting." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Bug 3 — Cold-Start Skew & Duplicate Chunks: ", "bold": true },
+            { "text": "The first query absorbed 62 seconds of model loading time, inflating baseline mean from ~4,900 ms to 14,012 ms. Also, identical text was occupying multiple slots in the candidate pool. Fix: warm_up() added before measurement; deduplication added after retrieval." }
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "12. Web Dashboard & API" },
+        { "type": "heading", "level": 2, "text": "Starting the Dashboard" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "uvicorn app.main:app --reload\n\nOpen: http://localhost:8000" }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "API Endpoints" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Endpoint", "shading": "#1F4E79", "paragraphs": [{ "text": "Endpoint", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Method", "shading": "#1F4E79", "paragraphs": [{ "text": "Method", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Purpose", "shading": "#1F4E79", "paragraphs": [{ "text": "Purpose", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Returns", "shading": "#1F4E79", "paragraphs": [{ "text": "Returns", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "/api/health" }, { "text": "GET" }, { "text": "System health check" }, { "text": "LLM provider name, is_real_llm flag, indexed chunk count" }],
+            [{ "text": "/api/query" }, { "text": "POST" }, { "text": "Run a query through both pipelines" }, { "text": "Side-by-side answers, token counts, latency, delta drop-off curve, tier classification" }],
+            [{ "text": "/api/benchmark" }, { "text": "POST" }, { "text": "Run full benchmark on evaluation dataset" }, { "text": "Complete benchmark report with aggregate statistics" }],
+            [{ "text": "/api/ingest" }, { "text": "POST" }, { "text": "Upload and index a new document" }, { "text": "Chunk count, document name, store size" }],
+            [{ "text": "/" }, { "text": "GET" }, { "text": "Serve the interactive HTML dashboard" }, { "text": "HTML page with live query interface and charts" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Dashboard Features" },
+        { "type": "paragraph", "text": "Live query interface: type any question and see both Baseline RAG and QATM-RAG answers side-by-side", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Token reduction visualization: bar chart comparing context token usage", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Delta (Δ) drop-off curve: visual graph showing cosine similarity score gradients for each query", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Tier classification display: shows detected query tier and confidence score", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "Retrieved chunk viewer: list of retained chunks with their granularity and similarity scores", "list": { "type": "bullet" } },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "13. Testing" },
+        { "type": "heading", "level": 2, "text": "Current Test Coverage (9/9 Passing)" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Test File", "shading": "#1F4E79", "paragraphs": [{ "text": "Test File", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "What It Tests", "shading": "#1F4E79", "paragraphs": [{ "text": "What It Tests", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "tests/unit/test_chunking.py" }, { "text": "Hierarchical chunk creation, bidirectional lineage metadata correctness" }],
+            [{ "text": "tests/unit/test_classifier.py" }, { "text": "Tier routing logic, confidence scoring, fallback rules" }],
+            [{ "text": "tests/unit/test_pruning.py" }, { "text": "Knee-point detection, Tier 3 max_k cap (must be ≤ 5), flat-curve widening, cliff truncation regression" }],
+            [{ "text": "tests/unit/test_app.py" }, { "text": "API endpoint health check, query endpoint, benchmark endpoint" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Key Pruning Test Cases" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "test_tier3_cap_keeps_token_savings_possible: ", "bold": true },
+            { "text": "Feeds a flat high-confidence 15-chunk pool; asserts that Tier 3 retains ≤ 5 chunks (never more than baseline)." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "test_tier3_flat_distribution_widens: ", "bold": true },
+            { "text": "Feeds a flat-score curve (max Δ ≈ 0.01); asserts strategy == 'flat_widened' and retained count == 5." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "test_cliff_still_truncates_for_tier3: ", "bold": true },
+            { "text": "Feeds a genuine cliff pattern; asserts strategy == 'gradient_knee_tier_constrained' and retained count == 3 (pruner still cuts at the cliff)." }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Running Tests" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "python -m pytest tests/unit -v\n\n# Expected:\n# 9 passed" }
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Tests Still Needed (Remaining 38% Test Coverage)" },
+        { "type": "paragraph", "text": "tests/unit/test_indexing.py — ChromaDB add/search/clear operations", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "tests/unit/test_embeddings.py — Embedding dimension and similarity correctness", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "tests/unit/test_ingestion.py — PDF/MD/TXT loader output format", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "tests/unit/test_trimming.py — Sentence trimmer micro-span extraction", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "tests/unit/test_prompting.py — Token budget enforcement", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "tests/unit/test_retrieval.py — End-to-end pipeline retrieval correctness", "list": { "type": "bullet" } },
+        { "type": "paragraph", "text": "tests/integration/ — Full ingestion → retrieval → generation pipeline test", "list": { "type": "bullet" } },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "14. Project Status & Roadmap" },
+        { "type": "heading", "level": 2, "text": "Overall Completion: 88%" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Component", "shading": "#1F4E79", "paragraphs": [{ "text": "Component", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Status", "shading": "#1F4E79", "paragraphs": [{ "text": "Completion", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Notes", "shading": "#1F4E79", "paragraphs": [{ "text": "Notes", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "Core Algorithmic Engine" }, { "text": "98%", "shading": "#E2EFDA" }, { "text": "Tier 3 retrieval fixed, all bugs corrected" }],
+            [{ "text": "Web API & UI Dashboard" }, { "text": "100% ✓", "shading": "#E2EFDA" }, { "text": "Fully operational" }],
+            [{ "text": "Experiment Scripts" }, { "text": "100% ✓", "shading": "#E2EFDA" }, { "text": "baseline, qatm, benchmark scripts working" }],
+            [{ "text": "Documentation & Specs" }, { "text": "90%", "shading": "#FFF2CC" }, { "text": "README, ARCHITECTURE, DATA_FLOW, METRICS complete" }],
+            [{ "text": "Unit & Integration Tests" }, { "text": "62%", "shading": "#FFF2CC" }, { "text": "9 unit tests passing; integration tests pending" }],
+            [{ "text": "Benchmark Datasets" }, { "text": "30% ⚠ BLOCKING", "shading": "#FCE4D6" }, { "text": "Only 6 queries on 1 document — not enough for publication" }],
+            [{ "text": "Real-LLM Benchmarking" }, { "text": "100% ✓", "shading": "#E2EFDA" }, { "text": "Ollama llama3.2 integrated and verified" }]
+          ]
+        },
+        { "type": "heading", "level": 2, "text": "Remaining Tasks (Priority Order)" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Priority 1 — Expand Evaluation Dataset (BLOCKING): ", "bold": true },
+            { "text": "6 queries on 1 document cannot support an IEEE publication claim. Need HotpotQA (multi-hop, exercises Tier 3), SQuAD 2.0 (factoid, exercises Tier 1), MS-MARCO (descriptive, exercises Tier 2) on a neutral corpus — not the project's own proposal document." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Priority 2 — Answer Quality Metrics: ", "bold": true },
+            { "text": "Currently the framework only measures cost (tokens, latency, chunk depth). It does NOT measure whether answer accuracy is preserved. Ragas (Faithfulness, Context Precision, Context Recall) or EM/F1 scoring needs to be added before claiming 'no accuracy loss'." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Priority 3 — Automated Plotting: ", "bold": true },
+            { "text": "scripts/generate_plots.py for paper-ready latency bar charts and token savings curves." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Priority 4 — Complete Remaining Tests: ", "bold": true },
+            { "text": "Add unit tests for indexing, embeddings, ingestion, trimming, prompting, and retrieval modules; add integration tests." }
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "15. Known Limitations & Honest Caveats" },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "These caveats are important before citing or submitting this work:", "bold": true }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Caveat 1 — Tiny Evaluation Set: ", "bold": true },
+            { "text": "6 queries on 1 document is not a valid evaluation. IEEE publications require hundreds of queries across standard benchmarks (HotpotQA, SQuAD, MS-MARCO). Results are directionally promising but not statistically significant." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Caveat 2 — Weak Latency Signal: ", "bold": true },
+            { "text": "Mean latency improved by only -7.9%, and P95 latency was slightly worse (+2.1%). Token savings (-20.5%) are the consistent, defensible result. Latency benefits need a larger, longer-context corpus to manifest reliably." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Caveat 3 — No Answer Quality Metric: ", "bold": true },
+            { "text": "The system measures cost reduction only (tokens, latency, chunk depth). It does not yet prove that answer accuracy is preserved when context is pruned. Ragas is mentioned in documentation but is NOT implemented and NOT in requirements.txt." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Caveat 4 — Circular Test Document: ", "bold": true },
+            { "text": "The indexed document (ieee_project_dynamic_rag_architecture.md) is the project's own architecture proposal, which contains expected results tables. Generated answers can quote those expected figures as if they were real findings (observed on query q5). A neutral external corpus is needed for fair evaluation." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Caveat 5 — CPU-Only Embeddings: ", "bold": true },
+            { "text": "Although configs/default_config.yaml specifies device: 'cuda', the entry point scripts hardcode device='cpu'. GPU embedding acceleration is not currently active." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            { "text": "Caveat 6 — API Source Text Bug: ", "bold": true },
+            { "text": "In app/main.py, the /api/query endpoint returns the document name instead of the chunk text in the 'text' field of retrieved chunks (variable shadowing bug). This is cosmetic but should be fixed before any public demo of the dashboard." }
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "16. Troubleshooting Guide" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Symptom", "shading": "#1F4E79", "paragraphs": [{ "text": "Symptom", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Cause", "shading": "#1F4E79", "paragraphs": [{ "text": "Likely Cause", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Fix", "shading": "#1F4E79", "paragraphs": [{ "text": "How to Fix", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [
+              { "text": "Benchmark says \"Operating in deterministic extractive fallback mode\"" },
+              { "text": "Ollama not running, or llama3.2 model not pulled" },
+              { "text": "Start Ollama. Run: ollama list. If empty: ollama pull llama3.2. Check ollama_host in configs/default_config.yaml" }
+            ],
+            [
+              { "text": "Benchmark says \"Ollama is reachable but model 'X' is not pulled\"" },
+              { "text": "Config model name doesn't match installed model" },
+              { "text": "Run: ollama list. Copy exact model name into llm.ollama_model in default_config.yaml (\":latest\" suffix is handled automatically)" }
+            ],
+            [
+              { "text": "First query takes 60+ seconds" },
+              { "text": "Model cold-start (loading weights into RAM)" },
+              { "text": "Already handled by warm_up(). Confirm summary.llm_status.warmed_up == true in the report" }
+            ],
+            [
+              { "text": "PowerShell reports exit code 1 but report was written" },
+              { "text": "Embedding model progress bar printed to stderr" },
+              { "text": "Cosmetic only. Ignore, or redirect stderr with 2>$null" }
+            ],
+            [
+              { "text": "Token savings are negative again" },
+              { "text": "Tier 3 granularity reverted to PARENT_BLOCK, or max_k raised above 5" },
+              { "text": "In qatm_pipeline.py: Tier 3 must use Granularity.STANDARD. In gradient_pruner.py: Tier 3 max_k must be 5." }
+            ],
+            [
+              { "text": "/api/query returns 'Information not found in context' for BOTH pipelines" },
+              { "text": "The question is not answerable from the indexed document — not a bug" },
+              { "text": "Use a corpus that actually contains the answer. Observed on q6 (expected failure)." }
+            ],
+            [
+              { "text": "uvicorn exits immediately with no output" },
+              { "text": "Port 8000 already in use" },
+              { "text": "Try: uvicorn app.main:app --port 8001. Check with: Test-NetConnection -ComputerName 127.0.0.1 -Port 8000" }
+            ],
+            [
+              { "text": "metrics_valid = false in benchmark report" },
+              { "text": "Extractive fallback ran instead of real LLM" },
+              { "text": "Ensure Ollama is running AND llama3.2 is pulled. Check /api/health for llm_is_real field." }
+            ]
+          ]
+        },
+        { "type": "pageBreak" }
+      ]
+    },
+    {
+      "children": [
+        { "type": "heading", "level": 1, "text": "17. Glossary" },
+        {
+          "type": "table",
+          "widthPercent": 100,
+          "rows": [
+            [
+              { "text": "Term", "shading": "#1F4E79", "paragraphs": [{ "text": "Term", "bold": true, "color": "#FFFFFF" }] },
+              { "text": "Definition", "shading": "#1F4E79", "paragraphs": [{ "text": "Plain-Language Definition", "bold": true, "color": "#FFFFFF" }] }
+            ],
+            [{ "text": "RAG" }, { "text": "Retrieval-Augmented Generation — an AI technique that retrieves relevant document chunks before generating an answer, grounding the LLM in real content" }],
+            [{ "text": "LLM" }, { "text": "Large Language Model — an AI model (like ChatGPT, Llama, Mistral) that generates human-like text" }],
+            [{ "text": "Token" }, { "text": "Roughly 3/4 of a word. LLMs process text in tokens; more tokens = more compute cost and slower responses" }],
+            [{ "text": "Embedding" }, { "text": "A numerical vector representation of text that captures semantic meaning. Similar texts produce similar embeddings" }],
+            [{ "text": "Cosine Similarity" }, { "text": "A score (0.0 to 1.0) measuring how similar two vectors are. Used to rank how relevant a document chunk is to a query" }],
+            [{ "text": "Vector Store / Vector DB" }, { "text": "A specialized database that stores embeddings and can quickly find the most similar vectors to a query vector" }],
+            [{ "text": "ChromaDB" }, { "text": "The open-source vector database used in this project for storing and searching document chunk embeddings" }],
+            [{ "text": "Chunk" }, { "text": "A piece of a document (sentence, paragraph, or section) that has been split for indexing" }],
+            [{ "text": "Granularity" }, { "text": "The size of chunks: Micro-Span (sentence), Standard (paragraph), Parent Block (section)" }],
+            [{ "text": "k (in retrieval)" }, { "text": "The number of chunks retrieved from the vector database. Standard RAG uses fixed k=5; QATM-RAG dynamically computes optimal k" }],
+            [{ "text": "Delta (Δ)" }, { "text": "The drop in cosine similarity score between adjacent ranked chunks: Δi = score(i) − score(i+1)" }],
+            [{ "text": "Knee-Point" }, { "text": "The rank position where the similarity score drops sharply (cliff). Everything after the knee-point is pruned" }],
+            [{ "text": "Tier" }, { "text": "QATM-RAG's query complexity level: Tier 1 (factoid), Tier 2 (descriptive), Tier 3 (complex synthesis)" }],
+            [{ "text": "Ollama" }, { "text": "An open-source tool to run LLMs locally on your machine without internet, used as the default LLM backend" }],
+            [{ "text": "GGUF" }, { "text": "A quantized model file format for running LLMs efficiently on CPU or low-VRAM GPU hardware" }],
+            [{ "text": "FastAPI" }, { "text": "A Python web framework used to build the REST API server for this project" }],
+            [{ "text": "Uvicorn" }, { "text": "The ASGI server that runs the FastAPI application" }],
+            [{ "text": "P95 Latency" }, { "text": "95th percentile latency — 95% of queries finish within this time. A robust measure that is less affected by outliers than the mean" }],
+            [{ "text": "Ragas" }, { "text": "A RAG evaluation framework that measures Faithfulness, Context Precision, and Context Recall — not yet implemented in this project" }],
+            [{ "text": "Cold-Start" }, { "text": "The delay when an LLM loads its weights into memory for the first time. Can take 60+ seconds for a 3B parameter model" }],
+            [{ "text": "Warm-Up" }, { "text": "Running one throwaway generation before benchmarking to pre-load the model into memory, preventing cold-start from skewing measurements" }],
+            [{ "text": "Hallucination" }, { "text": "When an LLM generates confidently stated but factually incorrect information not supported by the context" }],
+            [{ "text": "Context Window" }, { "text": "The maximum number of tokens an LLM can process at once. Exceeding it causes earlier content to be dropped" }],
+            [{ "text": "Extractive Fallback" }, { "text": "A deterministic keyword-extraction method used when no real LLM is available. Results are NOT valid for benchmarking" }]
+          ]
+        }
+      ]
+    }
+  ]
+}

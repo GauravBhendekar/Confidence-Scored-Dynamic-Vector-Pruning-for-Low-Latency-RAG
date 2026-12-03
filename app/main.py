@@ -199,11 +199,11 @@ async def run_query(req: QueryRequest):
             "answer": b_res.answer,
             "retrieved_chunks": [
                 {
-                    "id": s.get("chunk_id", f"chunk_{i}"),
-                    "granularity": s.get("granularity", "standard"),
-                    "text": s.get("document_name", ""),
-                    "score": round(s.get("score", 0.0) or 0.0, 4)
-                } for i, s in enumerate(b_res.sources)
+                    "id": chunk_src.get("chunk_id", f"chunk_{i}"),
+                    "granularity": chunk_src.get("granularity", "standard"),
+                    "text": chunk_src.get("text", ""),
+                    "score": round(chunk_src.get("score", 0.0) or 0.0, 4)
+                } for i, chunk_src in enumerate(b_res.sources)
             ]
         },
         "qatm": {
@@ -217,11 +217,11 @@ async def run_query(req: QueryRequest):
             "similarity_dropoffs": similarity_dropoffs,
             "retrieved_chunks": [
                 {
-                    "id": s.get("chunk_id", f"chunk_{i}"),
-                    "granularity": s.get("granularity", "standard"),
-                    "text": s.get("document_name", ""),
-                    "score": round(s.get("score", 0.0) or 0.0, 4)
-                } for i, s in enumerate(q_res.sources)
+                    "id": chunk_src.get("chunk_id", f"chunk_{i}"),
+                    "granularity": chunk_src.get("granularity", "standard"),
+                    "text": chunk_src.get("text", ""),
+                    "score": round(chunk_src.get("score", 0.0) or 0.0, 4)
+                } for i, chunk_src in enumerate(q_res.sources)
             ]
         }
     }

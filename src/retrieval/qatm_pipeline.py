@@ -118,7 +118,13 @@ class QATMRAGPipeline:
             token_savings_pct = round(((baseline_tokens - current_context_tokens) / baseline_tokens) * 100, 2)
 
         sources = [
-            {"chunk_id": c.chunk_id, "document_name": c.document_name, "score": c.similarity_score, "granularity": c.granularity.value}
+            {
+                "chunk_id": c.chunk_id,
+                "document_name": c.document_name,
+                "score": c.similarity_score,
+                "granularity": c.granularity.value,
+                "text": c.text
+            }
             for c in final_chunks
         ]
 

@@ -44,7 +44,13 @@ class BaselineRAGPipeline:
         total_latency = round((time.time() - start_total) * 1000, 2)
 
         sources = [
-            {"chunk_id": c.chunk_id, "document_name": c.document_name, "score": c.similarity_score}
+            {
+                "chunk_id": c.chunk_id,
+                "document_name": c.document_name,
+                "score": c.similarity_score,
+                "granularity": c.granularity.value,
+                "text": c.text
+            }
             for c in chunks
         ]
 

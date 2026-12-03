@@ -1,0 +1,790 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .slide {
+      font-family: Arial, Helvetica, sans-serif;
+      width: 960px;
+      height: 540px;
+      position: relative;
+      overflow: hidden;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+
+    /* TITLE SLIDE */
+    .slide.title-slide {
+      background: #0d1b4b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 80px;
+    }
+    .slide.title-slide .tag {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #7ab3ff;
+      margin-bottom: 16px;
+    }
+    .slide.title-slide h1 {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .slide.title-slide .subtitle {
+      font-size: 20px;
+      color: #a8c8ff;
+      margin-bottom: 28px;
+    }
+    .slide.title-slide .meta-row {
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      color: #c8dcff;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 16px;
+      flex-wrap: wrap;
+    }
+    .deco-circle {
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .deco-circle2 {
+      position: absolute;
+      right: 80px; bottom: -100px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* SECTION DIVIDER */
+    .slide.section-divider {
+      background: #0d1b4b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 80px;
+    }
+    .slide.section-divider .num {
+      font-size: 90px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      margin-bottom: -6px;
+    }
+    .slide.section-divider h2 {
+      font-size: 42px;
+      font-weight: 800;
+    }
+    .slide.section-divider p {
+      font-size: 18px;
+      color: #a8c8ff;
+      margin-top: 10px;
+      max-width: 620px;
+    }
+    .accent-line {
+      width: 56px; height: 4px;
+      background: #4d8fff;
+      margin-bottom: 14px;
+      border-radius: 2px;
+    }
+
+    /* CONTENT SLIDES */
+    .slide.content { padding: 0; }
+    .top-bar { background: #0d1b4b; height: 7px; width: 100%; }
+    .inner { padding: 30px 60px 24px; }
+    .slide.content h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0d1b4b;
+      margin-bottom: 5px;
+    }
+    .rule {
+      width: 48px; height: 4px;
+      background: #2255cc;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+    .slide.content ul { list-style: none; padding: 0; }
+    .slide.content ul li {
+      font-size: 18px;
+      line-height: 1.55;
+      padding: 5px 0 5px 26px;
+      position: relative;
+      color: #222;
+    }
+    .slide.content ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 14px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #2255cc;
+    }
+    .slide.content ul li span.hi { color: #2255cc; font-weight: 700; }
+
+    /* TWO-COLUMN */
+    .two-col { display: flex; gap: 22px; margin-top: 4px; }
+    .col { flex: 1; }
+    .col-card {
+      background: #f0f4ff;
+      border-left: 4px solid #2255cc;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .col-card .card-title { font-size: 14px; font-weight: 700; color: #0d1b4b; margin-bottom: 4px; }
+    .col-card .card-body { font-size: 13px; color: #444; line-height: 1.5; }
+
+    /* TABLE */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 17px; margin-top: 6px; }
+    .data-table th { background: #0d1b4b; color: #fff; padding: 9px 14px; text-align: left; font-size: 14px; }
+    .data-table td { padding: 8px 14px; border-bottom: 1px solid #e0e8ff; color: #222; }
+    .data-table tr:nth-child(even) td { background: #f4f7ff; }
+    .data-table .green { color: #1a8a3a; font-weight: 700; }
+    .data-table .red   { color: #b00020; font-weight: 700; }
+
+    /* FLOW */
+    .flow-row { display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .flow-box {
+      background: #0d1b4b; color: #fff;
+      border-radius: 8px; padding: 10px 13px;
+      font-size: 13px; font-weight: 700; text-align: center; min-width: 90px;
+    }
+    .flow-box.light { background: #e8efff; color: #0d1b4b; }
+    .flow-box.accent { background: #2255cc; color: #fff; }
+    .arrow { font-size: 20px; color: #2255cc; font-weight: 900; }
+
+    /* TIER CARDS */
+    .tier-row { display: flex; gap: 16px; margin-top: 14px; }
+    .tier-card { flex: 1; border-radius: 10px; padding: 16px 14px; text-align: center; }
+    .tier-card .tier-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .tier-card .tier-name { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+    .tier-card .tier-detail { font-size: 12px; line-height: 1.5; }
+    .tier-card.t1 { background: #e6f4ea; color: #1a5c2a; }
+    .tier-card.t2 { background: #fff8e1; color: #7a5000; }
+    .tier-card.t3 { background: #fce8e8; color: #8b0000; }
+
+    /* METRIC CARDS */
+    .metric-row { display: flex; gap: 16px; margin-top: 14px; }
+    .metric-card { flex: 1; background: #0d1b4b; border-radius: 10px; padding: 18px 12px; text-align: center; color: #fff; }
+    .metric-card .m-val { font-size: 34px; font-weight: 900; color: #7ab3ff; line-height: 1; }
+    .metric-card .m-label { font-size: 12px; margin-top: 7px; color: #c8dcff; line-height: 1.4; }
+
+    /* FUTURE GRID */
+    .future-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .future-item { flex: 1; min-width: 190px; background: #f0f4ff; border-radius: 8px; padding: 12px 14px; border-top: 4px solid #2255cc; }
+    .future-item .fi-title { font-size: 14px; font-weight: 700; color: #0d1b4b; margin-bottom: 4px; }
+    .future-item .fi-body { font-size: 12px; color: #444; line-height: 1.5; }
+
+    /* LIT SURVEY */
+    .lit-row { display: flex; gap: 12px; margin-top: 10px; }
+    .lit-card { flex: 1; background: #f7f9ff; border: 1px solid #d0daf8; border-radius: 8px; padding: 12px 13px; }
+    .lit-card .lit-title { font-size: 13px; font-weight: 700; color: #0d1b4b; margin-bottom: 3px; }
+    .lit-card .lit-gap { font-size: 11px; color: #c0392b; font-weight: 600; margin-bottom: 3px; }
+    .lit-card .lit-body { font-size: 11px; color: #555; line-height: 1.45; }
+
+    /* FOOTER */
+    .slide-footer {
+      position: absolute; bottom: 12px; left: 60px; right: 60px;
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: #bbb;
+    }
+
+    /* ALGORITHM BOX */
+    .algo-box {
+      background: #0d1b4b; border-radius: 10px;
+      padding: 18px 20px; color: #fff;
+    }
+    .algo-box .alg-sub { font-size: 12px; color: #7ab3ff; margin-bottom: 8px; letter-spacing: 1px; }
+    .algo-box .alg-formula { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .algo-box .alg-detail { font-size: 12px; color: #c8dcff; line-height: 1.7; }
+    .algo-box .alg-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12px; color: #7ab3ff; }
+
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1 — TITLE -->
+<section class="slide title-slide">
+  <div class="deco-circle"></div>
+  <div class="deco-circle2"></div>
+  <div class="tag">EDI Project Presentation &nbsp;|&nbsp; 3rd Year Engineering</div>
+  <h1>QATM-RAG</h1>
+  <div class="subtitle">Query-Adaptive Token-Minimizing<br>Retrieval-Augmented Generation</div>
+  <div class="meta-row">
+    <span>Target: IEEE Access / IEEE CAI / IEEE Big Data</span>
+    <span>Stack: Python · ChromaDB · Ollama · FastAPI</span>
+    <span>Completion: 88%</span>
+  </div>
+</section>
+
+<!-- SLIDE 2 — AGENDA -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Presentation Agenda</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div class="col">
+        <div class="col-card"><div class="card-title">01 — Introduction</div><div class="card-body">What is RAG? What problem does this project solve?</div></div>
+        <div class="col-card"><div class="card-title">02 — Literature Survey</div><div class="card-body">Existing RAG methods and the research gap</div></div>
+        <div class="col-card"><div class="card-title">03 — Objectives</div><div class="card-body">Specific, measurable research goals</div></div>
+        <div class="col-card"><div class="card-title">04 — Project Flow</div><div class="card-body">End-to-end pipeline walkthrough</div></div>
+      </div>
+      <div class="col">
+        <div class="col-card"><div class="card-title">05 — System Architecture</div><div class="card-body">Components and how they connect</div></div>
+        <div class="col-card"><div class="card-title">06 — Core Algorithm</div><div class="card-body">Dynamic gradient pruning explained</div></div>
+        <div class="col-card"><div class="card-title">07 — Results</div><div class="card-body">Verified benchmark numbers and analysis</div></div>
+        <div class="col-card"><div class="card-title">08 — Future Scope &amp; Conclusion</div><div class="card-body">Roadmap and key takeaways</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Agenda</span></div>
+</section>
+
+<!-- SLIDE 3 — SECTION DIVIDER: INTRODUCTION -->
+<section class="slide section-divider">
+  <div class="num">01</div>
+  <div class="accent-line"></div>
+  <h2>Introduction</h2>
+  <p>Understanding the problem — why AI systems waste compute, and what we built to fix it.</p>
+</section>
+
+<!-- SLIDE 4 — WHAT IS RAG -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>What is Retrieval-Augmented Generation (RAG)?</h2>
+    <div class="rule"></div>
+    <p style="font-size:17px; color:#333; margin-bottom:14px;">RAG gives AI models access to specific knowledge <strong>without retraining them</strong>. It works in 4 steps:</p>
+    <div class="flow-row">
+      <div class="flow-box light" style="font-size:12px;">Documents<br>PDF / MD / TXT</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:12px;">Chunk &amp;<br>Embed</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box accent" style="font-size:12px;">Retrieve<br>Top-K Chunks</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:12px;">LLM<br>Generates Answer</div>
+    </div>
+    <ul style="margin-top:18px;">
+      <li>Documents are split into chunks and stored as <span class="hi">vector embeddings</span> in a database (ChromaDB)</li>
+      <li>At query time, the most similar chunks are fetched and passed to the LLM as <span class="hi">context</span></li>
+      <li>The LLM answer is grounded in real content — <span class="hi">reducing hallucinations</span></li>
+      <li>Standard RAG always fetches a <span class="hi">fixed k = 5 chunks</span> regardless of question type or complexity</li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Introduction</span></div>
+</section>
+
+<!-- SLIDE 5 — THE PROBLEM -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>The Problem with Standard RAG</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div class="col">
+        <div class="col-card" style="border-left-color:#c0392b;">
+          <div class="card-title" style="color:#c0392b;">Problem 1 — Token Waste</div>
+          <div class="card-body">A simple question like "What year was this published?" needs only 1 chunk. Fixed k=5 retrieves 5 anyway — <strong>wasting 40–60% of tokens</strong> every time.</div>
+        </div>
+        <div class="col-card" style="border-left-color:#c0392b;">
+          <div class="card-title" style="color:#c0392b;">Problem 2 — Context Pollution</div>
+          <div class="card-body">Low-relevance chunks at ranks 4 and 5 <strong>confuse the LLM</strong>, causing loss of focus or hallucinated answers.</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-card" style="border-left-color:#c0392b;">
+          <div class="card-title" style="color:#c0392b;">Problem 3 — Under-Retrieval</div>
+          <div class="card-body">Complex multi-hop questions <strong>need more than 5 chunks</strong> but a hard k=5 cuts off necessary evidence.</div>
+        </div>
+        <div class="col-card" style="border-left-color:#2255cc;">
+          <div class="card-title" style="color:#2255cc;">Our Solution — QATM-RAG</div>
+          <div class="card-body">Dynamically compute the <strong>optimal k per query</strong> using gradient analysis. Simple = 1–2 chunks. Complex = up to 5. Smart in both directions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Introduction</span></div>
+</section>
+
+<!-- SLIDE 6 — SECTION DIVIDER: LITERATURE SURVEY -->
+<section class="slide section-divider">
+  <div class="num">02</div>
+  <div class="accent-line"></div>
+  <h2>Literature Survey</h2>
+  <p>What existing systems do, and the research gap QATM-RAG fills.</p>
+</section>
+
+<!-- SLIDE 7 — LITERATURE SURVEY -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Existing RAG Methods &amp; Research Gaps</h2>
+    <div class="rule"></div>
+    <div class="lit-row">
+      <div class="lit-card">
+        <div class="lit-title">Naive RAG (Lewis et al., 2020)</div>
+        <div class="lit-gap">Gap: Fixed k, no complexity awareness</div>
+        <div class="lit-body">Introduced RAG concept. Always retrieves fixed top-k regardless of query type. Token budget is never optimized.</div>
+      </div>
+      <div class="lit-card">
+        <div class="lit-title">HyDE (Gao et al., 2022)</div>
+        <div class="lit-gap">Gap: No pruning of retrieved chunks</div>
+        <div class="lit-body">Generates a hypothetical document for better embedding match. Improves retrieval quality but still uses fixed k with no dynamic pruning.</div>
+      </div>
+      <div class="lit-card">
+        <div class="lit-title">Adaptive-RAG (Jeong et al., 2023)</div>
+        <div class="lit-gap">Gap: No gradient-based cutoff</div>
+        <div class="lit-body">Adapts retrieval by complexity level. Does not use score gradient curves to mathematically prune noisy tail chunks.</div>
+      </div>
+    </div>
+    <div class="lit-row" style="margin-top:10px;">
+      <div class="lit-card">
+        <div class="lit-title">GraphRAG (Microsoft, 2024)</div>
+        <div class="lit-gap">Gap: High compute cost, no token cap</div>
+        <div class="lit-body">Knowledge graphs for complex queries. Very powerful but computationally expensive. No lightweight token-minimization mechanism.</div>
+      </div>
+      <div class="lit-card">
+        <div class="lit-title">FLARE (Jiang et al., 2023)</div>
+        <div class="lit-gap">Gap: Iterative — adds latency</div>
+        <div class="lit-body">Retrieves iteratively based on LLM confidence. Improves accuracy but significantly increases latency due to multiple retrieval rounds.</div>
+      </div>
+      <div class="lit-card" style="border-color:#2255cc; background:#e8efff;">
+        <div class="lit-title" style="color:#2255cc;">QATM-RAG (Ours)</div>
+        <div class="lit-gap" style="color:#1a5c2a;">Novel Contribution</div>
+        <div class="lit-body">First system using <strong>cosine similarity gradient knee-points (Delta)</strong> for real-time query-adaptive pruning with multi-granularity indexing.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Literature Survey</span></div>
+</section>
+
+<!-- SLIDE 8 — SECTION DIVIDER: OBJECTIVES -->
+<section class="slide section-divider">
+  <div class="num">03</div>
+  <div class="accent-line"></div>
+  <h2>Objectives</h2>
+  <p>Specific, measurable research goals this project aims to achieve.</p>
+</section>
+
+<!-- SLIDE 9 — OBJECTIVES -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Research Objectives</h2>
+    <div class="rule"></div>
+    <ul>
+      <li><span class="hi">O1 — Reduce Context Tokens:</span> Achieve at least 20% reduction in mean context tokens vs static k=5 baseline RAG</li>
+      <li><span class="hi">O2 — Query-Adaptive Retrieval:</span> Classify every query into 3 complexity tiers (Factoid, Descriptive, Complex) and retrieve accordingly</li>
+      <li><span class="hi">O3 — Dynamic Gradient Pruning:</span> Implement knee-point detection using Delta formula (Delta-i = s-i minus s-(i+1)) to cut noisy tail chunks in real time</li>
+      <li><span class="hi">O4 — Multi-Granularity Indexing:</span> Index documents at 3 levels (Sentence, Paragraph, Section) with bidirectional lineage metadata</li>
+      <li><span class="hi">O5 — Reduce Latency:</span> Lower mean end-to-end response latency without degrading answer quality</li>
+      <li><span class="hi">O6 — Production-Ready System:</span> Build a live web dashboard and REST API for demonstration and real benchmarking</li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Objectives</span></div>
+</section>
+
+<!-- SLIDE 10 — SECTION DIVIDER: PROJECT FLOW -->
+<section class="slide section-divider">
+  <div class="num">04</div>
+  <div class="accent-line"></div>
+  <h2>Project Flow</h2>
+  <p>End-to-end walkthrough of how a document gets indexed and a query gets answered.</p>
+</section>
+
+<!-- SLIDE 11 — INGESTION FLOW -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Flow 1 — Document Ingestion Pipeline (One-Time Setup)</h2>
+    <div class="rule"></div>
+    <div class="flow-row">
+      <div class="flow-box light" style="font-size:12px;">Raw Document<br>PDF / MD / TXT</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:12px;">Text<br>Cleaner</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box accent" style="font-size:12px;">Multi-Granularity<br>Chunker</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:12px;">Embedding<br>Provider<br>bge-small</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box" style="font-size:12px;">ChromaDB<br>Vector Store</div>
+    </div>
+    <div class="tier-row" style="margin-top:20px;">
+      <div class="tier-card t1">
+        <div class="tier-label">Level 1</div>
+        <div class="tier-name">Micro-Spans</div>
+        <div class="tier-detail">15–40 tokens<br>Individual sentences<br>Used for Tier 1 factoid queries</div>
+      </div>
+      <div class="tier-card t2">
+        <div class="tier-label">Level 2</div>
+        <div class="tier-name">Standard Chunks</div>
+        <div class="tier-detail">150–250 tokens<br>Paragraphs<br>Primary retrieval unit</div>
+      </div>
+      <div class="tier-card t3">
+        <div class="tier-label">Level 3</div>
+        <div class="tier-name">Parent Blocks</div>
+        <div class="tier-detail">600–800 tokens<br>Full sections<br>Stored as lineage metadata only</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Project Flow</span></div>
+</section>
+
+<!-- SLIDE 12 — QUERY FLOW -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Flow 2 — Online Query Pipeline (Per Query, Real-Time)</h2>
+    <div class="rule"></div>
+    <div class="flow-row">
+      <div class="flow-box light" style="font-size:11px;">User<br>Question</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box accent" style="font-size:11px;">Query<br>Classifier<br>Tier 1/2/3</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:11px;">Vector Search<br>N=15<br>candidates</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:11px;">Text<br>Deduplication</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box accent" style="font-size:11px;">Gradient<br>Pruner<br>(Delta)</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:11px;">Token<br>Budget<br>Controller</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:11px;">Prompt<br>Assembler</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box" style="font-size:11px;">LLM<br>Ollama<br>llama3.2</div>
+      <div class="arrow">&#8594;</div>
+      <div class="flow-box light" style="font-size:11px;">Answer<br>+ Metrics</div>
+    </div>
+    <div style="display:flex; gap:14px; margin-top:18px;">
+      <div style="flex:1; background:#e6f4ea; border-radius:8px; padding:10px 12px; font-size:13px; color:#1a5c2a;">
+        <strong>Tier 1 Factoid</strong><br>Micro-span · 1–2 chunks · 200 token cap<br>Up to 71% token saving
+      </div>
+      <div style="flex:1; background:#fff8e1; border-radius:8px; padding:10px 12px; font-size:13px; color:#7a5000;">
+        <strong>Tier 2 Descriptive</strong><br>Standard · 2–4 chunks · 700 token cap<br>~23–26% token saving
+      </div>
+      <div style="flex:1; background:#fce8e8; border-radius:8px; padding:10px 12px; font-size:13px; color:#8b0000;">
+        <strong>Tier 3 Complex</strong><br>Standard · 3–5 chunks · 1200 token cap<br>Smart widening for multi-hop
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Project Flow</span></div>
+</section>
+
+<!-- SLIDE 13 — SECTION DIVIDER: ARCHITECTURE -->
+<section class="slide section-divider">
+  <div class="num">05</div>
+  <div class="accent-line"></div>
+  <h2>System Architecture</h2>
+  <p>All components, their responsibilities, and how they connect together.</p>
+</section>
+
+<!-- SLIDE 14 — ARCHITECTURE -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Architecture — Module Map</h2>
+    <div class="rule"></div>
+    <div class="two-col" style="gap:14px;">
+      <div class="col">
+        <div class="col-card"><div class="card-title">src/ingestion/</div><div class="card-body">PDF, Markdown, TXT loaders — normalized Document object output</div></div>
+        <div class="col-card"><div class="card-title">src/chunking/</div><div class="card-body">MultiGranularityChunker — 3-level hierarchy with bidirectional lineage metadata</div></div>
+        <div class="col-card"><div class="card-title">src/embeddings/</div><div class="card-body">BAAI/bge-small-en-v1.5 — 384-dim vectors, sub-100MB RAM footprint</div></div>
+        <div class="col-card"><div class="card-title">src/indexing/</div><div class="card-body">VectorStoreManager wrapping ChromaDB with cosine similarity space</div></div>
+        <div class="col-card"><div class="card-title">src/classification/</div><div class="card-body">Query Complexity Classifier — Tier 1/2/3 with confidence score and fallback rules</div></div>
+      </div>
+      <div class="col">
+        <div class="col-card"><div class="card-title">src/pruning/</div><div class="card-body">DynamicScoreGradientPruner — Delta knee-point, cliff cutoff, flat-curve widening</div></div>
+        <div class="col-card"><div class="card-title">src/prompting/</div><div class="card-body">MinimalPromptAssembler + TokenBudgetController (hard caps per tier)</div></div>
+        <div class="col-card"><div class="card-title">src/generation/</div><div class="card-body">LlamaCppProvider: GGUF → Ollama → Extractive Fallback, with warm_up()</div></div>
+        <div class="col-card"><div class="card-title">src/retrieval/</div><div class="card-body">baseline_pipeline.py (fixed k=5) vs qatm_pipeline.py (dynamic pruning)</div></div>
+        <div class="col-card"><div class="card-title">app/main.py</div><div class="card-body">FastAPI: /api/health · /api/query · /api/benchmark · /api/ingest + HTML dashboard</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Architecture</span></div>
+</section>
+
+<!-- SLIDE 15 — SECTION DIVIDER: CORE ALGORITHM -->
+<section class="slide section-divider">
+  <div class="num">06</div>
+  <div class="accent-line"></div>
+  <h2>Core Algorithm</h2>
+  <p>The mathematical heart of QATM-RAG — dynamic gradient-based chunk pruning.</p>
+</section>
+
+<!-- SLIDE 16 — ALGORITHM -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Dynamic Score Gradient Pruning</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div class="col">
+        <ul style="font-size:17px;">
+          <li><span class="hi">Step 1:</span> Retrieve N=15 candidates sorted by cosine similarity score</li>
+          <li><span class="hi">Step 2:</span> Compute Delta-i = score(i) minus score(i+1) for each pair</li>
+          <li><span class="hi">Step 3 — Absolute Gate:</span> Drop any chunk scoring below 0.50</li>
+          <li><span class="hi">Step 4 — Cliff Cutoff:</span> If any Delta is greater than or equal to 0.15, cut retrieval at that rank</li>
+          <li><span class="hi">Step 5 — Flat Widening (Tier 3):</span> If no cliff found on a complex query, widen to max_k=5 (multi-hop evidence spread evenly)</li>
+          <li><span class="hi">Step 6 — Tier Constraint:</span> Clamp final k between min_k and max_k for the detected tier</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="algo-box">
+          <div class="alg-sub">CORE FORMULA</div>
+          <div class="alg-formula">Delta-i = s-i minus s-(i+1)</div>
+          <div class="alg-detail">
+            k-optimal = argmax ( s-i minus s-(i+1) )<br><br>
+            Cliff detected: Delta-max &gt;= 0.15 → truncate here<br>
+            Flat curve + Tier 3: Delta-max &lt; 0.15 → widen to max_k<br>
+            Absolute gate: s &lt; 0.50 → discard chunk
+          </div>
+          <div class="alg-note">
+            Strategy reported as:<br>
+            "gradient_knee_tier_constrained"<br>
+            or "flat_widened"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Core Algorithm</span></div>
+</section>
+
+<!-- SLIDE 17 — QUERY TIERS -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Query Complexity Tiers — How the System Adapts</h2>
+    <div class="rule"></div>
+    <div class="tier-row">
+      <div class="tier-card t1">
+        <div class="tier-label">Tier 1</div>
+        <div class="tier-name">Factoid</div>
+        <div class="tier-detail">
+          <strong>Example:</strong><br>"What year was this published?"<br><br>
+          1–2 chunks retained<br>200 token cap<br>Micro-Span granularity<br><br>
+          <strong>Token saving: up to 71%</strong>
+        </div>
+      </div>
+      <div class="tier-card t2">
+        <div class="tier-label">Tier 2</div>
+        <div class="tier-name">Descriptive</div>
+        <div class="tier-detail">
+          <strong>Example:</strong><br>"Explain how the pruning algorithm works."<br><br>
+          2–4 chunks retained<br>700 token cap<br>Standard granularity<br><br>
+          <strong>Token saving: ~23–26%</strong>
+        </div>
+      </div>
+      <div class="tier-card t3">
+        <div class="tier-label">Tier 3</div>
+        <div class="tier-name">Complex Synthesis</div>
+        <div class="tier-detail">
+          <strong>Example:</strong><br>"Compare RAG systems across latency, tokens, and accuracy."<br><br>
+          3–5 chunks retained<br>1200 token cap<br>Flat-widening strategy<br><br>
+          <strong>Smart expansion for multi-hop</strong>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px; background:#f0f4ff; border-radius:8px; padding:10px 16px; font-size:15px; color:#0d1b4b;">
+      <strong>Key Insight:</strong> The system adapts in both directions — prunes aggressively on simple queries AND expands intelligently on complex ones.
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Core Algorithm</span></div>
+</section>
+
+<!-- SLIDE 18 — SECTION DIVIDER: RESULTS -->
+<section class="slide section-divider">
+  <div class="num">07</div>
+  <div class="accent-line"></div>
+  <h2>Benchmark Results</h2>
+  <p>Verified with llama3.2 via Ollama — real LLM, warmed up, metrics_valid = true.</p>
+</section>
+
+<!-- SLIDE 19 — METRIC CARDS -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Results — Key Numbers</h2>
+    <div class="rule"></div>
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="m-val">-20.5%</div>
+        <div class="m-label">Mean Context<br>Token Reduction<br>289 to 232 tokens</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-val">-7.9%</div>
+        <div class="m-label">Mean Latency<br>Reduction<br>4064 to 3744 ms</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-val">-1</div>
+        <div class="m-label">Avg Chunks<br>Retained<br>5 down to 4</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-val">-71.5%</div>
+        <div class="m-label">Best Single Query<br>Token Saving<br>Tier 1 factoid query</div>
+      </div>
+    </div>
+    <div style="margin-top:14px; font-size:13px; color:#888; background:#f8f8f8; border-radius:6px; padding:10px 14px;">
+      Tested on 6 queries, 1 document. LLM: ollama (llama3.2:latest). warmed_up = true. metrics_valid = true.
+      Larger evaluation on HotpotQA / SQuAD / MS-MARCO required before IEEE publication.
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Results</span></div>
+</section>
+
+<!-- SLIDE 20 — RESULTS TABLE -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Side-by-Side Comparison</h2>
+    <div class="rule"></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Baseline RAG (k=5)</th>
+          <th>QATM-RAG (Ours)</th>
+          <th>Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Mean Context Tokens</td><td>289.83</td><td>232.0</td><td class="green">-20.5%</td></tr>
+        <tr><td>Median Context Tokens</td><td>292.5</td><td>218.0</td><td class="green">-25.4%</td></tr>
+        <tr><td>P95 Context Tokens</td><td>352.25</td><td>352.25</td><td>0%</td></tr>
+        <tr><td>Mean Total Latency</td><td>4,064 ms</td><td>3,744 ms</td><td class="green">-7.9%</td></tr>
+        <tr><td>P95 Total Latency</td><td>5,276 ms</td><td>5,387 ms</td><td class="red">+2.1%</td></tr>
+        <tr><td>Avg Retained Chunks</td><td>5.0</td><td>4.0</td><td class="green">-1 chunk</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px; font-size:14px; color:#0d1b4b; background:#e8efff; border-radius:6px; padding:10px 14px;">
+      Token savings are the primary and consistent finding. Latency improvement is directionally positive — needs a larger corpus for statistical significance.
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Results</span></div>
+</section>
+
+<!-- SLIDE 21 — BUGS FIXED -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>3 Critical Bugs Found and Fixed</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div class="col">
+        <div class="col-card" style="border-left-color:#c0392b;">
+          <div class="card-title" style="color:#c0392b;">Bug 1 — Tier 3 Token Inflation</div>
+          <div class="card-body">Complex queries retrieved parent blocks (~700 tok) while baseline retrieved standard chunks (~200 tok). Savings: -162% to -197% — opposite of the goal.<br><strong>Fix:</strong> Tier 3 now uses standard granularity. Depth from wider candidate pool.</div>
+        </div>
+        <div class="col-card" style="border-left-color:#c0392b;">
+          <div class="card-title" style="color:#c0392b;">Bug 2 — No Real LLM Running</div>
+          <div class="card-body">Provider silently used a keyword-extraction stub. Both pipelines showed fake identical latency. No real generation occurred.<br><strong>Fix:</strong> Provider rewritten with proper Ollama integration, 120s timeout, honest reporting.</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-card" style="border-left-color:#c0392b;">
+          <div class="card-title" style="color:#c0392b;">Bug 3 — Cold Start + Duplicates</div>
+          <div class="card-body">First query absorbed 62s of model loading — inflating baseline mean from ~4,900ms to 14,012ms. Same text occupied multiple candidate slots.<br><strong>Fix:</strong> warm_up() added pre-benchmark. Deduplication added post-retrieval.</div>
+        </div>
+        <div class="col-card" style="border-left-color:#1a8a3a;">
+          <div class="card-title" style="color:#1a8a3a;">Final State — 9/9 Tests Passing</div>
+          <div class="card-body">All three fixes verified with real LLM. Unit tests added for Tier 3 cap, flat-distribution widening, and cliff truncation regression.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Results</span></div>
+</section>
+
+<!-- SLIDE 22 — SECTION DIVIDER: FUTURE SCOPE -->
+<section class="slide section-divider">
+  <div class="num">08</div>
+  <div class="accent-line"></div>
+  <h2>Future Scope</h2>
+  <p>What comes next to make QATM-RAG publication-ready for IEEE.</p>
+</section>
+
+<!-- SLIDE 23 — FUTURE SCOPE -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Future Scope &amp; Roadmap</h2>
+    <div class="rule"></div>
+    <div class="future-grid">
+      <div class="future-item">
+        <div class="fi-title">Large-Scale Datasets (Priority 1)</div>
+        <div class="fi-body">Evaluate on HotpotQA (multi-hop), SQuAD 2.0 (factoid), MS-MARCO (descriptive). Currently 30% complete. Single biggest blocker for IEEE submission.</div>
+      </div>
+      <div class="future-item">
+        <div class="fi-title">Answer Quality Metrics (Priority 2)</div>
+        <div class="fi-body">Integrate Ragas — Faithfulness, Context Precision, Context Recall. Currently only cost metrics exist. Quality-preservation must be proven before publication.</div>
+      </div>
+      <div class="future-item">
+        <div class="fi-title">Automated Plot Generation</div>
+        <div class="fi-body">Build scripts/generate_plots.py for paper-ready latency bar charts, token-savings curves, and tier distribution figures for the IEEE paper.</div>
+      </div>
+      <div class="future-item">
+        <div class="fi-title">Complete Test Coverage</div>
+        <div class="fi-body">Add unit tests for indexing, embeddings, ingestion, trimming, and retrieval. Add integration tests. Current coverage at 62%.</div>
+      </div>
+      <div class="future-item">
+        <div class="fi-title">GPU Acceleration</div>
+        <div class="fi-body">Enable CUDA for embedding computation — currently hardcoded to CPU. Expected 4–8x speedup in document indexing speed.</div>
+      </div>
+      <div class="future-item">
+        <div class="fi-title">Cross-Encoder Reranker</div>
+        <div class="fi-body">Add ms-marco-MiniLM cross-encoder verification after gradient pruning for even higher retrieval precision before passing context to the LLM.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Future Scope</span></div>
+</section>
+
+<!-- SLIDE 24 — CONCLUSION -->
+<section class="slide content">
+  <div class="top-bar"></div>
+  <div class="inner">
+    <h2>Conclusion</h2>
+    <div class="rule"></div>
+    <ul>
+      <li><span class="hi">Problem Solved:</span> Standard RAG wastes tokens on simple queries and under-retrieves for complex ones — QATM-RAG fixes both with one unified adaptive algorithm</li>
+      <li><span class="hi">Core Innovation:</span> First system to apply cosine similarity gradient knee-point detection for real-time, query-adaptive chunk pruning and expansion</li>
+      <li><span class="hi">Verified Results:</span> 20.5% mean token reduction and 7.9% latency improvement — confirmed with a real local LLM (llama3.2 via Ollama, metrics_valid = true)</li>
+      <li><span class="hi">Production Ready:</span> Full web dashboard, REST API, 9 passing unit tests, and complete experiment scripts all working and verified</li>
+      <li><span class="hi">Runs Locally:</span> 100% on consumer hardware — no cloud API, no cost per query, no data privacy concerns</li>
+      <li><span class="hi">Next Step:</span> Evaluate on HotpotQA / SQuAD / MS-MARCO and add Ragas quality metrics for IEEE submission</li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>QATM-RAG</span><span>Conclusion</span></div>
+</section>
+
+<!-- SLIDE 25 — THANK YOU -->
+<section class="slide title-slide">
+  <div class="deco-circle"></div>
+  <div class="deco-circle2"></div>
+  <div class="tag">Thank You</div>
+  <h1 style="font-size:44px;">Questions &amp; Discussion</h1>
+  <div class="subtitle" style="margin-top:14px;">QATM-RAG — Query-Adaptive Token-Minimizing RAG</div>
+  <div class="meta-row" style="margin-top:28px; flex-wrap:wrap; gap:18px;">
+    <span>Dashboard: http://localhost:8000</span>
+    <span>Tests: python -m pytest tests/unit -v</span>
+    <span>Report: results/benchmark_report.json</span>
+    <span>Completion: 88%</span>
+  </div>
+</section>
+
+</body>
+</html>
